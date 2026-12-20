@@ -1,0 +1,100 @@
+{
+  "name": "Monitor Report Errors",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "82de7df1-a192-4b92-b42b-945a81741417",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "392d5ee7-253c-4e5b-9ecd-5562bbe7f6cb",
+              "name": "content",
+              "value": "=[b45eeedee48e8f5224e765a575b4c4fd] Workflow Error Alert - Workflow: {{ $json.workflow.name }} | Error: {{ $json.execution.error.message }} | Last node: {{ $json.execution.lastNodeExecuted }} | Execution URL: {{ $json.execution.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "f57b5a52-88f2-441f-bbd4-d02693a3117a",
+      "name": "BuildErrorMessage"
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "={{ $json.content }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "3cf8fd8c-6289-40ac-bf87-ab952eb46eb3",
+      "name": "NotifyDiscord",
+      "webhookId": "be2a9558-dcc8-4c6e-abf6-6a8f0a2238e9",
+      "credentials": {
+        "discordWebhookApi": {
+          "id": "PWm8F47sOEF8LaTP",
+          "name": "n8n Quickstart S2 Error Discord Webhook account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "BuildErrorMessage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BuildErrorMessage": {
+      "main": [
+        [
+          {
+            "node": "NotifyDiscord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "1a2a2a05-bb36-44a4-b909-58f42218550d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d9757655b6c4f948be4d07708dce07f070fd832bd8b9552815fcb3a29886749e"
+  },
+  "nodeGroups": [],
+  "id": "YFqpIFDNfeHp3g9w",
+  "tags": []
+}
