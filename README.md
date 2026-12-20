@@ -1,21 +1,25 @@
-# Regional Sales Summary Automation (n8n)
+# Regional Sales Summary Automation with n8n
 
-## Overview
+An automated sales reporting workflow built with n8n, data integration, and aggregation.
 
-An automated n8n workflow designed to process sales order data and generate regional sales reports.
+## Project Overview
 
-The workflow combines order and customer data, groups orders by region, and calculates key sales metrics.
+This project demonstrates how to automate regional sales reporting using n8n.
 
-## Workflow Features
+The workflow retrieves order data from an external source, combines it with customer information, processes sales records, and generates regional sales summaries.
 
-- Retrieve order data from an external source
-- Combine order data with customer information
-- Process and organize sales records
-- Sort orders by total value
-- Group orders by region
-- Calculate total sales using Sum
-- Count orders using Count
-- Generate regional sales summaries
+## Workflow Architecture
+
+![Regional Sales Summary Workflow](workflow.png)
+
+## Workflow Steps
+
+1. **Retrieve Order Data** — retrieves sales order information from an external source.
+2. **Get Customer Data** — retrieves customer information from a Data Table.
+3. **Merge Data** — combines order data with customer information.
+4. **Process Data** — organizes and prepares sales records for reporting.
+5. **Sort Orders** — sorts orders by total value.
+6. **Summarize by Region** — groups orders by region and calculates total sales and order counts.
 
 ## Tools & Technologies
 
@@ -28,7 +32,7 @@ The workflow combines order and customer data, groups orders by region, and calc
 
 ## Results
 
-Successfully processed 30 orders across 4 regions.
+The workflow successfully processed 30 orders across 4 regions.
 
 | Region | Orders | Total Sales |
 |---|---:|---:|
@@ -38,6 +42,6 @@ Successfully processed 30 orders across 4 regions.
 | Oceania | 2 | $297.17 |
 | **Total** | **30** | **$7,586.52** |
 
-## Purpose
+## Project Goal
 
-Demonstrates workflow automation, data integration, aggregation, and regional sales reporting using n8n.
+To demonstrate practical n8n automation skills, including data integration, data transformation, aggregation, and automated sales reporting.
