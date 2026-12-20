@@ -38,7 +38,7 @@ An additional workflow named `Monitor Report Errors` provides automated error mo
 
 ### Error Monitoring Architecture
 
-
+![Error Monitoring Workflow](error%20workflow.png)
 
 ## Tools & Technologies
 
