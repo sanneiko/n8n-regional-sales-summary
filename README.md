@@ -1,47 +1,61 @@
-# Regional Sales Summary Automation with n8n
+# Warehouse Order Automation with n8n
 
-An automated sales reporting workflow built with n8n, data integration, and aggregation.
+An automated warehouse order processing workflow built with n8n, API integration, JavaScript, and Discord.
 
 ## Project Overview
 
-This project demonstrates how to automate regional sales reporting using n8n.
+This project demonstrates how to automate warehouse order processing and error monitoring using n8n.
 
-The workflow retrieves order data from an external source, combines it with customer information, processes sales records, and generates regional sales summaries.
+The main workflow retrieves order data from an external API, checks order statuses, routes data based on conditions, updates order records, calculates order statistics, and sends notifications to Discord.
+
+An additional error monitoring workflow detects execution failures and automatically sends error alerts to Discord.
 
 ## Workflow Architecture
 
-![Regional Sales Summary Workflow](workflow.png)
+![Warehouse Order Automation Workflow](workflow.png)
 
 ## Workflow Steps
 
-1. **Retrieve Order Data** — retrieves sales order information from an external source.
-2. **Get Customer Data** — retrieves customer information from a Data Table.
-3. **Merge Data** — combines order data with customer information.
-4. **Process Data** — organizes and prepares sales records for reporting.
-5. **Sort Orders** — sorts orders by total value.
-6. **Summarize by Region** — groups orders by region and calculates total sales and order counts.
+1. **Trigger** — starts the workflow manually or on a scheduled basis.
+2. **Retrieve Order Data** — fetches order information from an external API.
+3. **Process Data** — processes and prepares order records.
+4. **Check Order Status** — evaluates order statuses and routes data based on conditions.
+5. **Update Order Records** — updates order information.
+6. **Calculate Statistics** — calculates order statistics.
+7. **Discord Notifications** — sends relevant notifications to Discord.
+
+## Error Monitoring
+
+An additional workflow named `Monitor Report Errors` provides automated error monitoring.
+
+### Error Monitoring Features
+
+- Detects failed production executions.
+- Captures workflow names and error messages.
+- Identifies the last executed node.
+- Provides execution URLs for debugging.
+- Sends automatic error notifications to Discord.
+
+### Error Monitoring Architecture
+
+![Error Monitoring Workflow](error-monitoring.png)
 
 ## Tools & Technologies
 
 - n8n
 - HTTP Request
-- Data Tables
-- Merge
-- Sort
-- Summarize
+- JavaScript
+- Conditional Logic
+- Data Processing
+- Discord Webhook
+- Error Trigger
+- Edit Fields (Set)
 
-## Results
+## Project Goals
 
-The workflow successfully processed 30 orders across 4 regions.
-
-| Region | Orders | Total Sales |
-|---|---:|---:|
-| Europe | 12 | $3,590.54 |
-| Americas | 9 | $2,110.08 |
-| Asia | 7 | $1,588.73 |
-| Oceania | 2 | $297.17 |
-| **Total** | **30** | **$7,586.52** |
-
-## Project Goal
-
-To demonstrate practical n8n automation skills, including data integration, data transformation, aggregation, and automated sales reporting.
+- Automate warehouse order processing.
+- Reduce manual operations.
+- Process and organize order data.
+- Calculate order statistics.
+- Monitor workflow execution errors.
+- Improve automation reliability through Discord notifications.
